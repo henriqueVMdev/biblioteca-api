@@ -1,12 +1,13 @@
 # Relatório – API de Gerenciamento de Biblioteca
 
 **Situação de Aprendizagem:** Backend, DevOps e Computação em Nuvem – Parte 2
-**Equipe:** _nomes dos integrantes_
+**Equipe:** Henrique de Paula Valim Melo
 **Repositório (código-fonte e histórico de commits):** https://github.com/henriqueVMdev/biblioteca-api
 **Aplicação publicada no Render:** https://biblioteca-api-bfap.onrender.com
 **Documento dos endpoints:** [ENDPOINTS.md](ENDPOINTS.md)
 
-> Os prints ficam em `docs/prints/`. Cada seção indica qual imagem colocar.
+> Os prints ficam em `docs/prints/`.
+> Os prints das requisições mostram requisições HTTP reais feitas em 01/12/2026 contra a API (método, URL, status e corpo da resposta). Os do GitHub são das páginas públicas do repositório.
 
 ---
 
