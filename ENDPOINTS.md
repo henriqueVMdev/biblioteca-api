@@ -1,7 +1,7 @@
 # Documentação dos endpoints – Biblioteca CloudTech Solutions
 
 URL base local: `http://localhost:8080`
-URL base em produção: _URL da Railway_
+URL base em produção: _URL do Render_
 
 Todas as respostas são JSON. Nas requisições com corpo (POST e PUT), envie o cabeçalho `Content-Type: application/json`.
 

@@ -5,7 +5,7 @@ API REST em **Java 21 + Spring Boot 4** para gerenciar o acervo de uma bibliotec
 Projeto da Situação de Aprendizagem *Backend, DevOps e Computação em Nuvem* (Parte 2).
 
 - **Repositório:** https://github.com/henriqueVMdev/biblioteca-api
-- **API publicada (Railway):** _adicionar a URL pública após o deploy_
+- **API publicada (Render):** _adicionar a URL pública após o deploy_
 - **Documentação dos endpoints:** [ENDPOINTS.md](ENDPOINTS.md)
 - **Relatório:** [RELATORIO.md](RELATORIO.md)
 
@@ -15,7 +15,7 @@ Projeto da Situação de Aprendizagem *Backend, DevOps e Computação em Nuvem* 
 - Maven (com Maven Wrapper)
 - JUnit 5 e MockMvc
 - GitHub Actions (integração contínua)
-- Railway (hospedagem)
+- Render (hospedagem)
 
 ## Estrutura
 
@@ -51,7 +51,7 @@ No Windows use `mvnw.cmd` no lugar de `./mvnw`. Com o Maven instalado, `mvn spri
 
 | Variável | Padrão | Para que serve |
 |---|---|---|
-| `PORT` | `8080` | Porta HTTP. A Railway define essa variável automaticamente. |
+| `PORT` | `8080` | Porta HTTP. O Render define essa variável automaticamente. |
 | `DADOS_DIR` | `dados` | Pasta do arquivo `livros.json`. |
 
 ## Endpoints
@@ -89,24 +89,28 @@ Cada teste cadastra o livro de que precisa, então a ordem de execução não in
 
 `.github/workflows/ci.yml` roda a cada push e em pull requests para `main` e `develop`, com um step para cada etapa: download do código, configuração do Java 21, instalação das dependências, compilação, testes e resumo do resultado.
 
-## Deploy na Railway
+## Deploy no Render
 
-1. Em [railway.app](https://railway.app), **New Project → Deploy from GitHub repo → biblioteca-api**.
-2. A Railway detecta o projeto Maven, compila e executa o `.jar`. A porta vem da variável `PORT` (`server.port=${PORT:8080}` no `application.properties`).
-3. Em **Settings → Networking → Generate Domain**, gere a URL pública.
-4. Com o deploy automático ligado na `main`, cada merge na `main` publica uma nova versão.
+1. Em [render.com](https://render.com), entre com o GitHub e clique em **New → Web Service**.
+2. Escolha o repositório **biblioteca-api**, branch **main**. O Render detecta o `Dockerfile` e usa o runtime **Docker**.
+3. Plano **Free** e **Create Web Service**. O Render monta a imagem (compila com Maven e gera o `.jar`) e sobe a aplicação.
+4. A porta vem da variável `PORT`, que o Render define sozinho (`server.port=${PORT:8080}`). Não é preciso configurar nada.
+5. A URL pública aparece no topo do serviço (`https://biblioteca-api.onrender.com` ou parecida).
+6. Com **Auto-Deploy** ligado, cada merge na `main` publica uma nova versão.
+
+No plano gratuito o serviço "dorme" depois de 15 minutos sem acesso; a primeira requisição depois disso demora cerca de um minuto para responder.
 
 ## Fluxo de versionamento
 
-- `main`: versão estável, publicada na Railway.
+- `main`: versão estável, publicada no Render.
 - `develop`: integração das funcionalidades.
 - `feature/*`: uma branch por funcionalidade, integrada na `develop` por pull request.
 
-Branches: `feature/model-livro`, `feature/persistencia-arquivo`, `feature/pagina-inicial-listagem`, `feature/cadastro-livro`, `feature/alteracao-livro`, `feature/consulta-por-id`, `feature/documentacao`, `feature/testes`, `feature/pipeline-ci`, `feature/deploy-railway`, `docs/readme-endpoints-relatorio`.
+Branches: `feature/model-livro`, `feature/persistencia-arquivo`, `feature/pagina-inicial-listagem`, `feature/cadastro-livro`, `feature/alteracao-livro`, `feature/consulta-por-id`, `feature/documentacao`, `feature/testes`, `feature/pipeline-ci`, `feature/deploy-railway`, `feature/deploy-render`, `docs/readme-endpoints-relatorio`.
 
 ## Decisões onde o enunciado não define
 
-- **Armazenamento:** arquivo `livros.json`, lido ao iniciar e regravado a cada alteração. Quando o arquivo não existe, o acervo começa com os dois livros dos exemplos do enunciado. Na Railway o disco é temporário: um novo deploy volta ao acervo inicial, a não ser que um volume seja montado e apontado por `DADOS_DIR`.
+- **Armazenamento:** arquivo `livros.json`, lido ao iniciar e regravado a cada alteração. Quando o arquivo não existe, o acervo começa com os dois livros dos exemplos do enunciado. No Render o disco é temporário: um novo deploy volta ao acervo inicial, a não ser que um disco persistente (plano pago do Render) seja montado e apontado por `DADOS_DIR`.
 - **PUT com id inexistente:** responde 404, como o `GET /livros/{id}`.
 - **Validação:** cadastro e alteração exigem todos os campos e `status` igual a `Disponível` ou `Emprestado`; senão, 400.
 - **Exclusão:** o enunciado não pede `DELETE`, então ele não foi criado.
