@@ -18,6 +18,8 @@ public class LivroController {
 
     record Mensagem(String mensagem) {}
 
+    record Documentacao(List<String> endpoints) {}
+
     private static final List<String> STATUS_VALIDOS = List.of("Disponível", "Emprestado");
 
     private final LivroRepository repository;
@@ -57,6 +59,17 @@ public class LivroController {
             return ResponseEntity.badRequest().body(new Mensagem(erro));
         }
         return ResponseEntity.of(repository.alterar(id, livro));
+    }
+
+    @GetMapping("/documentacao")
+    public Documentacao documentacao() {
+        return new Documentacao(List.of(
+                "/",
+                "/livros",
+                "/livros/cadastrar",
+                "/livros/alterar/{id}",
+                "/livros/{id}",
+                "/documentacao"));
     }
 
     private static String validar(Livro l) {
