@@ -5,7 +5,9 @@ import br.senai.biblioteca.repository.LivroRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -41,6 +43,15 @@ public class LivroController {
             return ResponseEntity.badRequest().body(new Mensagem(erro));
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(repository.cadastrar(livro));
+    }
+
+    @PutMapping("/livros/alterar/{id}")
+    public ResponseEntity<?> alterar(@PathVariable Long id, @RequestBody Livro livro) {
+        String erro = validar(livro);
+        if (erro != null) {
+            return ResponseEntity.badRequest().body(new Mensagem(erro));
+        }
+        return ResponseEntity.of(repository.alterar(id, livro));
     }
 
     private static String validar(Livro l) {
