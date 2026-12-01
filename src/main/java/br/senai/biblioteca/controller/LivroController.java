@@ -36,6 +36,11 @@ public class LivroController {
         return repository.listar();
     }
 
+    @GetMapping("/livros/{id}")
+    public ResponseEntity<Livro> buscar(@PathVariable Long id) {
+        return ResponseEntity.of(repository.buscar(id));
+    }
+
     @PostMapping("/livros/cadastrar")
     public ResponseEntity<?> cadastrar(@RequestBody Livro livro) {
         String erro = validar(livro);
