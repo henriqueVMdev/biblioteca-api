@@ -5,7 +5,7 @@ API REST em **Java 21 + Spring Boot 4** para gerenciar o acervo de uma bibliotec
 Projeto da Situação de Aprendizagem *Backend, DevOps e Computação em Nuvem* (Parte 2).
 
 - **Repositório:** https://github.com/henriqueVMdev/biblioteca-api
-- **API publicada (Render):** _adicionar a URL pública após o deploy_
+- **API publicada (Render):** https://biblioteca-api-bfap.onrender.com
 - **Documentação dos endpoints:** [ENDPOINTS.md](ENDPOINTS.md)
 - **Relatório:** [RELATORIO.md](RELATORIO.md)
 

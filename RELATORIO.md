@@ -3,7 +3,7 @@
 **Situação de Aprendizagem:** Backend, DevOps e Computação em Nuvem – Parte 2
 **Equipe:** _nomes dos integrantes_
 **Repositório (código-fonte e histórico de commits):** https://github.com/henriqueVMdev/biblioteca-api
-**Aplicação publicada no Render:** _URL pública_
+**Aplicação publicada no Render:** https://biblioteca-api-bfap.onrender.com
 **Documento dos endpoints:** [ENDPOINTS.md](ENDPOINTS.md)
 
 > Os prints ficam em `docs/prints/`. Cada seção indica qual imagem colocar.
@@ -135,7 +135,7 @@ Arquivo: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 3. A porta é lida da variável `PORT`, definida pelo Render (`server.port=${PORT:8080}`).
 4. A URL pública `.onrender.com` aparece no topo do serviço; com Auto-Deploy, cada merge na `main` publica uma nova versão.
 
-**URL pública:** _URL do Render_
+**URL pública:** https://biblioteca-api-bfap.onrender.com
 
 ![Render](docs/prints/render.png)
 
