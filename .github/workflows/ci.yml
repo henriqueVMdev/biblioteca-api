@@ -1,0 +1,37 @@
+name: CI - Biblioteca API
+
+# Executa automaticamente a cada envio de alterações ao repositório
+on:
+  push:
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build-e-testes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Download do código-fonte
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar ambiente Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: 3. Instalar dependências (Maven)
+        run: mvn -B dependency:resolve dependency:resolve-plugins
+
+      - name: 4. Compilar a aplicação Spring Boot
+        run: mvn -B compile
+
+      - name: 5. Executar testes (JUnit 5 + MockMvc)
+        run: mvn -B test
+
+      - name: 6. Resultado dos testes
+        if: always()
+        run: |
+          echo "## Resultado dos testes" >> "$GITHUB_STEP_SUMMARY"
+          grep -h -o 'tests="[0-9]*" errors="[0-9]*" skipped="[0-9]*" failures="[0-9]*"' target/surefire-reports/TEST-*.xml >> "$GITHUB_STEP_SUMMARY" || echo "Nenhum relatório de teste gerado" >> "$GITHUB_STEP_SUMMARY"
