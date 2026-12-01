@@ -3,7 +3,7 @@
 **Situação de Aprendizagem:** Backend, DevOps e Computação em Nuvem – Parte 2
 **Equipe:** _nomes dos integrantes_
 **Repositório (código-fonte e histórico de commits):** https://github.com/henriqueVMdev/biblioteca-api
-**Aplicação publicada na Railway:** _URL pública_
+**Aplicação publicada no Render:** _URL pública_
 **Documento dos endpoints:** [ENDPOINTS.md](ENDPOINTS.md)
 
 > Os prints ficam em `docs/prints/`. Cada seção indica qual imagem colocar.
@@ -20,7 +20,7 @@ flowchart LR
     B --> C{GitHub Actions<br/>dependências, compilação, testes}
     C -->|falhou| A
     C -->|passou| D[merge develop → main]
-    D -->|deploy automático| E[Railway<br/>URL pública]
+    D -->|deploy automático| E[Render<br/>URL pública]
     E --> F[Testes no Thunder Client<br/>em produção]
 ```
 
@@ -31,12 +31,12 @@ flowchart LR
 | Testes manuais | Thunder Client | 7 requisições local e em produção |
 | Testes automatizados | JUnit 5 + MockMvc | 9 testes, todos aprovados |
 | Integração contínua | GitHub Actions | build e testes automáticos a cada push |
-| Publicação | Railway | deploy automático a cada merge na `main` |
+| Publicação | Render | deploy automático a cada merge na `main` |
 
 ### CI e CD neste projeto
 
 - **Integração contínua:** cada push dispara o `ci.yml`, que instala as dependências, compila e roda os testes. Um erro aparece no PR antes de chegar na `main`.
-- **Entrega contínua / deploy automatizado:** a Railway acompanha a `main`; o merge gera um build e publica a nova versão sem nenhum passo manual.
+- **Entrega contínua / deploy automatizado:** o Render acompanha a `main`; o merge gera um build e publica a nova versão sem nenhum passo manual.
 - Juntas, as duas etapas dão **qualidade** (só entra código testado), **agilidade** (publicar é fazer merge) e **menos falhas** (sem cópia manual de arquivos para o servidor).
 
 ---
@@ -128,20 +128,20 @@ Arquivo: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 
 ---
 
-## 7. Deploy na Railway
+## 7. Deploy no Render
 
-1. New Project → Deploy from GitHub repo → `biblioteca-api`.
-2. A Railway compila o projeto Maven e executa o `.jar`.
-3. A porta é lida da variável `PORT` (`server.port=${PORT:8080}`).
-4. Settings → Networking → Generate Domain para gerar a URL pública.
+1. New → Web Service → repositório `biblioteca-api`, branch `main`, runtime **Docker**, plano Free.
+2. O Render monta a imagem do `Dockerfile` (Maven + Java 21) e executa o `.jar`.
+3. A porta é lida da variável `PORT`, definida pelo Render (`server.port=${PORT:8080}`).
+4. A URL pública `.onrender.com` aparece no topo do serviço; com Auto-Deploy, cada merge na `main` publica uma nova versão.
 
-**URL pública:** _URL da Railway_
+**URL pública:** _URL do Render_
 
-![Railway](docs/prints/railway.png)
+![Render](docs/prints/render.png)
 
 ### Testes em produção (Thunder Client)
 
-As mesmas 7 requisições da seção 3, trocando `http://localhost:8080` pela URL da Railway.
+As mesmas 7 requisições da seção 3, trocando `http://localhost:8080` pela URL do Render.
 
 ![Produção 1 - GET /](docs/prints/prod-1-inicio.png)
 ![Produção 2 - GET /livros](docs/prints/prod-2-livros.png)
@@ -163,11 +163,10 @@ As mesmas 7 requisições da seção 3, trocando `http://localhost:8080` pela UR
 - Cadastro e alteração validam os campos e aceitam só `Disponível` ou `Emprestado` no `status` (400 caso contrário).
 
 **Problemas de ambiente tratados**
-- A Railway escolhe a porta da aplicação pela variável `PORT`; sem `server.port=${PORT:8080}` a aplicação subiria na 8080 e ficaria inacessível.
-- A versão do Java do pipeline (21) é a mesma do `pom.xml`, para o build no GitHub Actions e na Railway ser igual ao local.
+- O Render escolhe a porta da aplicação pela variável `PORT`; sem `server.port=${PORT:8080}` a aplicação subiria na 8080 e ficaria inacessível.
+- A versão do Java do pipeline (21) é a mesma do `pom.xml`, para o build no GitHub Actions e no Render ser igual ao local.
 
 **Melhorias propostas**
-- Trocar o arquivo JSON por um banco gerenciado (PostgreSQL na Railway): o disco do container é apagado a cada deploy.
+- Trocar o arquivo JSON por um banco gerenciado (PostgreSQL no Render): o disco do container é apagado a cada deploy.
 - Adicionar exclusão de livros e busca por título ou status.
 - Proteger a `main` exigindo o pipeline verde antes do merge.
-- Criar um `Dockerfile` para controlar a imagem publicada.
